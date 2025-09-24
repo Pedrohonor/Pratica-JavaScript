@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Cadastro de Jogos</title>
+</head>
+<body>
+  <h2>Sistema de Cadastro de Jogos</h2>
+  <!-- Botão que chama a função quando clicado -->
+  <button onclick="inicio()">Cadastrar Jogo</button>
+
+  <script>
+    function inicio() {
+      // Declaração das variáveis
+      let jogo;         // nome do jogo
+      let plataforma;   // plataforma do jogo (PC, PS5, Xbox...)
+      let unidades;     // quantidade em estoque
+      let preco;        // preço do jogo
+      let pre_venda;    // se está em pré-venda ou não
+
+      // Entrada de dados via prompt (caixa de pergunta no navegador)
+      alert("Sistema de cadastro de jogos da loja"); // título da aplicação
+
+      jogo = prompt("Digite o nome do jogo:"); // usuário digita o nome
+      plataforma = prompt("Digite a plataforma do jogo:"); // ex: PS5
+      unidades = parseInt(prompt("Digite o número de cópias disponíveis:"), 10); 
+      // parseInt converte o texto digitado para número inteiro
+
+      // Validação do preço
+      let precoValido = false;
+      while (!precoValido) {
+        let precoInput = prompt("Digite o preço do jogo: R$");
+        // Expressão regular para validar número decimal positivo
+        if (/^\d+(\.\d{1,2})?$/.test(precoInput)) {
+          preco = parseFloat(precoInput);
+          precoValido = true;
+        } else {
+          alert("Valor inválido! Digite apenas números, sem letras ou sinais.");
+        }
+      }
+
+      pre_venda = prompt("Produto em pré-venda? (digite Sim ou Não):");
+      // aqui o valor vem como string ("true" ou "false")
+
+      // Exibição dos dados cadastrados
+      let resumo = "\nResumo do jogo cadastrado\n\n"; // variável que acumula o texto de saída
+      resumo += "Jogo: " + jogo + "\n"; 
+      resumo += "Plataforma: " + plataforma + "\n"; 
+      resumo += "Unidades disponíveis: " + unidades + "\n"; 
+      resumo += "Preço: R$ " + preco.toFixed(2) + "\n"; // toFixed(2) limita para 2 casas decimais
+      resumo += "Pré-venda: " + pre_venda + "\n";
+
+      alert(resumo); // mostra o resumo final em uma janela
+    }
+  </script>
+</body>
+</html>

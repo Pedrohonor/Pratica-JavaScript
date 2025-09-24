@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício de Votação</title>
+</head>
+<body>
+  <h2>Exercício de Votação em JavaScript</h2>
+   // botão que chama a função inicio() quando clicado
+  <button onclick="inicio()">Votar</button>
+
+  <script>
+    // função ao apertar o botão
+    function inicio() {
+      // cria a mensagem vai aparecer no prompt
+      let mensagem = "Escolha seu candidato:\n";
+      mensagem += "1 - Candidato A\n"; // adiciona a opção 1
+      mensagem += "2 - Candidato B\n"; // adiciona a opção 2
+      mensagem += "3 - Candidato C\n"; // adiciona a opção 3
+      mensagem += "4 - Candidato D\n"; // adiciona a opção 4
+
+      // abre uma caixa de prompt para o usuário digitar
+      // parseInt converte o texto digitado em número inteiro
+      let voto = parseInt(prompt(mensagem), 10);
+
+      // mostra o resultado em uma caixa de alerta
+      alert("Você votou no candidato número " + voto);
+    }
+  </script>
+</body>
+</html>

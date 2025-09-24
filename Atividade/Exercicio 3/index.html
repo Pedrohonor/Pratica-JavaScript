@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistema de Notas</title>
+</head>
+<body>
+  <h2>Sistema de Cadastro de Alunos</h2>
+  <button onclick="inicio()">Cadastrar e Calcular</button>
+
+  <script>
+    function inicio() {
+      // Criamos um array (lista) para guardar os alunos
+      let alunos = [];
+
+      // Loop para cadastrar 3 alunos
+      for (let i = 1; i <= 3; i++) {
+        let nome = prompt("Digite o nome do aluno " + i + ":");
+        let nota = parseFloat(prompt("Digite a nota do aluno " + i + ":"));
+
+        // Adiciona um objeto {nome, nota} na lista
+        alunos.push({ nome: nome, nota: nota });
+      }
+
+      // Calcula a soma das notas para depois tirar a média
+      let soma = 0;
+      for (let i = 0; i < alunos.length; i++) {
+        soma += alunos[i].nota;
+      }
+
+      let media = soma / alunos.length; // média da turma
+
+      // Monta o resumo para mostrar no final
+      let resumo = "=== Resultados ===\n\n";
+      for (let i = 0; i < alunos.length; i++) {
+        let situacao = alunos[i].nota >= 7 ? "Aprovado" : "Reprovado"; 
+        // Operador ternário: se nota >= 7, Aprovado, senão Reprovado
+        resumo += alunos[i].nome + " - Nota: " + alunos[i].nota + " - " + situacao + "\n";
+      }
+
+      resumo += "\nMédia da turma: " + media.toFixed(2);
+
+      // Mostra tudo em um alert no final
+      alert(resumo);
+    }
+  </script>
+</body>
+</html>
